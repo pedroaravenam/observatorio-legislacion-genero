@@ -204,5 +204,24 @@
  "18853-12": {
   "esperado": "excluye",
   "nota": "regula el cuidado de animales de compañía; «cuidado» infla el léxico y el artículo aislado no cambia el objeto"
+ },
+ "514-01": {
+  "esperado": "incluye",
+  "grupo": "debil",
+  "nota": "decidido por el desarrollador el 2026-11-28: ley indígena con un Departamento de la Mujer Indígena en la CONADI (disposición expresa)"
+ },
+ "4812-13": {
+  "esperado": "incluye",
+  "grupo": "debil",
+  "nota": "decidido por el desarrollador el 2026-11-28: el art. tercero da subsidio familiar a la mujer embarazada"
+ },
+ "7533-07": {
+  "esperado": "incluye",
+  "grupo": "componente",
+  "nota": "decidido por el desarrollador el 2026-11-28: el art. 1 crea un indulto propio para las mujeres condenadas como grupo"
+ },
+ "18492-13": {
+  "esperado": "excluye",
+  "nota": "decidido por el desarrollador el 2026-11-28: solo nombra la conciliación, sin mujeres ni brecha"
  }
 }

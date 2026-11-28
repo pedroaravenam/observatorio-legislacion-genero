@@ -104,13 +104,25 @@ function textoDocx(xml) {
 
 /** Descarga el documento del proyecto (PDF, Word .docx o .doc) y devuelve su texto, o null con el motivo. */
 async function obtenerTexto(url) {
+	// El Senado a veces entrega un documento vacío o corta la descarga aunque el texto exista (pasó con 514-01 y
+	// 4812-13 la noche del 28 de noviembre de 2026): se reintenta antes de decidir sin texto.
+	let r;
+	for (const espera of [0, 10_000, 30_000]) {
+		if (espera) await new Promise((ok) => setTimeout(ok, espera));
+		r = await descargarTexto(url);
+		if (!r.transitorio) return r;
+	}
+	return r;
+}
+
+async function descargarTexto(url) {
 	if (!url) return { texto: null, motivo: 'el proyecto no tiene documento' };
 	const dir = mkdtempSync(join(tmpdir(), 'clasificador-'));
 	try {
 		const archivo = join(dir, 'documento');
 		await ejecutar('curl', ['-sL', '-A', 'Mozilla/5.0', '--max-time', '90', '-o', archivo, url]);
 		const bytes = readFileSync(archivo);
-		if (bytes.length < 100) return { texto: null, motivo: 'el Senado aún no publica el documento' };
+		if (bytes.length < 100) return { texto: null, motivo: 'el Senado aún no publica el documento', transitorio: true };
 		let texto;
 		if (bytes.subarray(0, 5).toString() === '%PDF-') {
 			await ejecutar('pdftotext', ['-layout', archivo, join(dir, 'd.txt')], { timeout: 120_000 });
@@ -126,7 +138,7 @@ async function obtenerTexto(url) {
 		} else return { texto: null, motivo: 'el documento no es PDF, Word ni RTF' };
 		return texto.replace(/\s/g, '').length < 500 ? { texto: null, motivo: 'el documento no tiene texto legible' } : { texto };
 	} catch (e) {
-		return { texto: null, motivo: `no se pudo descargar o leer el documento (${String(e.message).split('\n')[0].slice(0, 80)})` };
+		return { texto: null, motivo: `no se pudo descargar o leer el documento (${String(e.message).split('\n')[0].slice(0, 80)})`, transitorio: true };
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}
@@ -245,10 +257,13 @@ async function enParalelo(items, trabajo) {
 }
 
 /** Clasifica un proyecto: lee su texto y consulta al agente. Devuelve null si conviene esperar al texto. */
-async function clasificarUno(p, { esperarTexto }) {
-	const { texto, motivo } = await obtenerTexto(p.url);
+async function clasificarUno(p, { esperarTexto, conservarSiFalla = false }) {
+	const { texto, motivo, transitorio } = await obtenerTexto(p.url);
 	const dias = (Date.now() - Date.parse(p.fecha_ingreso)) / 86_400_000;
 	if (!texto && esperarTexto && dias < DIAS_ESPERA_TEXTO) return { boletin: p.boletin, espera: motivo };
+	// Al revisar una decisión ya tomada, una falla de descarga no justifica decidir de nuevo solo con el título:
+	// se conserva la decisión anterior y se reintenta otra noche.
+	if (!texto && transitorio && conservarSiFalla) return { boletin: p.boletin, espera: motivo };
 	const analisis = texto ? analizar(texto) : null;
 	const d = await preguntar(construirEvidencia(p, analisis) + bloqueEjemplos(ejemplosParecidos(p.titulo, precedentes)));
 	// Sin texto no se puede dar más que confianza media.
@@ -303,7 +318,7 @@ async function pendientes() {
 	let n = 0;
 	const resultados = await enParalelo(lista, async (p) => {
 		try {
-			const r = await clasificarUno(p, { esperarTexto: true });
+			const r = await clasificarUno(p, { esperarTexto: true, conservarSiFalla: reclasificar });
 			console.log(`[${++n}/${lista.length}] ${p.boletin} ${r.espera ? `espera (${r.espera})` : `${r.incluye ? 'INCLUYE' : 'excluye'} ${r.grupo} (${r.confianza})${r.sin_texto ? ` SIN TEXTO: ${r.sin_texto}` : ''}`}`);
 			return r;
 		} catch (e) {

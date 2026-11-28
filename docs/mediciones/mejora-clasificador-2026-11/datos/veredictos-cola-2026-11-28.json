@@ -1,0 +1,182 @@
+[
+ {
+  "boletin": "18708-07",
+  "incluye": true,
+  "razon": "Objeto: sancionar la muerte del nonato causada al cometer homicidio, parricidio o femicidio contra una mujer embarazada, y agravar la violencia contra ella. El articulado incluye el femicidio entre los delitos que regula y protege a la mujer gestante; el embarazo por sí solo no basta, así que entra como débil. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "18663-24",
+  "incluye": true,
+  "razon": "Objeto: autoriza erigir en La Serena un monumento a la escritora Stella Díaz Varín, financiado por colecta. Es un homenaje individual, pero los fundamentos lo dan como reconocimiento del aporte de las mujeres a la literatura; como en el precedente del monumento a Mistral, entra como débil. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "18492-13",
+  "incluye": false,
+  "razon": "Objeto: obliga a las empresas a designar un responsable de la jornada y del tiempo de trabajo. Nombra la conciliación con la vida familiar como una de sus funciones, pero no menciona a las mujeres, los cuidados ni ninguna brecha: nombrar no es argumentar. Ley laboral general: fuera. Validado por el desarrollador (28-11-2026)."
+ },
+ {
+  "boletin": "18426-07",
+  "incluye": true,
+  "razon": "Objeto: sube la pena del homicidio simple y excluye los arts. 65-69 al fijar la pena de los arts. 390 a 391 (parricidio, femicidios de los arts. 390 bis y ter, homicidio). El articulado regula el femicidio entre otros delitos: relación débil, como en el precedente de libertad condicional. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "18378-18",
+  "incluye": true,
+  "razon": "Objeto: estatuto de responsabilidad parental (deber de guía de los progenitores, procedimiento ante tribunales de familia, responsabilidad por hechos de los hijos). Débil por la regla de cuidado personal: obliga al progenitor que no convive y lo conecta con criterios de cuidado y alimentos. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "18376-13",
+  "incluye": true,
+  "razon": "Objeto: obliga a ofrecer teletrabajo a trabajadores de bajos ingresos y de hogares monoparentales con altos costos de traslado, y lo regula en el Estatuto Administrativo. Entra como débil: amplía el derecho de teletrabajo por cuidados y alcanza a hogares monoparentales, sin argumentar el género de modo expreso. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "18273-21",
+  "incluye": true,
+  "razon": "Objeto: reconocer en la Ley de Pesca las actividades conexas a la pesca industrial, como el descolado de crustáceos. Los fundamentos argumentan que es un oficio de mujeres y buscan extenderle la perspectiva de género de la Ley 21.370; como en el precedente Indespa, entra como débil. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "17237-13",
+  "incluye": true,
+  "razon": "Objeto: reforma la ley 16.744 y crea un nuevo sistema de calificación de enfermedades profesionales. El articulado exige que las normas de calificación consideren el enfoque de género y amplía el seguro Sanna a independientes; es ley de seguridad social general: relación débil. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "17076-06",
+  "incluye": true,
+  "razon": "Objeto: impedir que personas condenadas por violencia intrafamiliar sean candidatas a alcalde, concejal, gobernador o consejero regional. Es una reforma política, pero el título nombra la VIF; sigue al precedente del requisito equivalente para cargos nacionales, que entró como débil. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "15474-11",
+  "incluye": true,
+  "razon": "Objeto: eximir de orden médica la mamografía preventiva en Fonasa e Isapres. Es salud, pero la medida amplía el acceso a un examen de prevención del cáncer de mama cuyo efecto recae casi solo en mujeres; hay duda razonable y entra como débil. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "15243-07",
+  "incluye": true,
+  "razon": "Objeto: elimina «de su mismo sexo» del art. 365 del Código Penal. Suprime la diferencia de edad de consentimiento entre relaciones homosexuales y heterosexuales; es poco incidente, pues solo ajusta un límite de edad sin crear una norma nueva. Débil, no componente. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "15138-18",
+  "incluye": true,
+  "razon": "Objeto: permitir suspender el régimen de relación directa y regular cuando el padre o madre no cuidador lo incumple, con mediación, vínculo con la deuda de alimentos y derechos para quien cuida. Regula la relación entre padres separados y la carga del cuidado, que recae sobre todo en mujeres: débil. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "14108-07",
+  "incluye": true,
+  "razon": "Objeto: crea el presidio perpetuo efectivo para delitos graves, en especial homicidios contra menores, adultos mayores y personas con discapacidad. El articulado endurece la pena del femicidio (art. 390 bis) y de la violación con resultado de muerte: implicancia de género acotada. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "8205-07",
+  "incluye": true,
+  "razon": "Objeto: establece el cuidado personal compartido de los hijos de padres separados, la relación directa y regular y sanciones a la alienación y a las denuncias falsas. Aplica la regla de cuidado personal: regula la relación entre los padres separados, por lo que entra como débil. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "7533-07",
+  "incluye": true,
+  "razon": "Objeto: indulto conmutativo general. El art. 1 crea un beneficio propio para las mujeres condenadas como grupo (conmutación con dos tercios de la pena cumplida, menos para madres de hijos menores de dos años). Es un trato distinto y expreso para las mujeres, no un dato accesorio ni una lista de delitos: componente. Validado por el desarrollador (28-11-2026).",
+  "grupo": "componente"
+ },
+ {
+  "boletin": "6889-07",
+  "incluye": false,
+  "razon": "Objeto: permitir que los cónyuges declaren bien familiar de común acuerdo por escritura pública, sin juicio. Es una reforma de trámite sin efecto de género; la mención a la mujer a cargo de los hijos es contexto de la institución, como en el precedente de los progenitores. Validado por el desarrollador (28-11-2026)."
+ },
+ {
+  "boletin": "6580-01",
+  "incluye": true,
+  "razon": "Objeto: crea incentivos para recuperar y mantener suelos agropecuarios. Un artículo exige medidas y concursos especiales para facilitar el acceso de las mujeres, porque la propiedad de la tierra les pone una barrera. Al reducir esa brecha, entra como relación débil. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "6093-13",
+  "incluye": true,
+  "razon": "Objeto: incorpora al Código del Trabajo la discriminación indirecta, anula cláusulas discriminatorias y permite medidas de acción positiva para colectivos desfavorecidos. Es una ley general antidiscriminación laboral; los fundamentos citan la discriminación por sexo y la igualdad salarial: relación débil. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "6008-18",
+  "incluye": true,
+  "razon": "Objeto: modifica la Ley de Matrimonio Civil: causales de separación (maltrato, delitos sexuales, conducta homosexual), prueba del cese de convivencia y separación de común acuerdo. Regla de matrimonio y divorcio: cambia la situación de las mujeres ante la separación. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "5927-07",
+  "incluye": false,
+  "razon": "Objeto: obliga a incluir los bienes del cónyuge, sea cual sea el régimen patrimonial, y los del conviviente en la declaración de patrimonio de los funcionarios. Es un asunto de probidad y administración del Estado, y cónyuge o conviviente aparecen sin un efecto de género. Validado por el desarrollador (28-11-2026)."
+ },
+ {
+  "boletin": "5726-18",
+  "incluye": true,
+  "razon": "Objeto: deroga el delito de incesto (art. 375 del Código Penal). Es vecino a la violencia sexual; los fundamentos dan como razón de la medida que las hijas, víctimas de violación incestuosa, no denuncian porque se les imputa coautoría. Relación débil. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "5685-07",
+  "incluye": false,
+  "razon": "Objeto: prohíbe que padres y cuidadores castiguen físicamente a niños y adolescentes (nuevo art. 234 bis del Código Civil). Es protección de la niñez: no modifica la Ley 20.066 y la violencia contra la mujer aparece en los fundamentos solo como comparación. Validado por el desarrollador (28-11-2026)."
+ },
+ {
+  "boletin": "5623-07",
+  "incluye": true,
+  "razon": "Objeto: crea el contrato de unión civil entre dos personas, sin distinguir su sexo, con régimen de gananciales y derechos sucesorios. Por la regla de familia es débil: cambia la situación patrimonial de las convivientes al separarse, citando el desamparo de la mujer. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "5308-18",
+  "incluye": true,
+  "razon": "Objeto: reforma el parricidio, el miedo insuperable y las sevicias previas del occiso como atenuante o agravante. Entra como débil: los fundamentos dan como razón la violencia del marido que lleva a la mujer a matar a su agresor (igual que el precedente). Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "5194-03",
+  "incluye": true,
+  "razon": "Objeto: prohibir la publicidad discriminatoria en la ley del consumidor. Es una norma general de no discriminación, pero los fundamentos dan la publicidad sexista y la imagen de la mujer como razón central de la medida; entra como débil. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "4897-06",
+  "incluye": true,
+  "razon": "Objeto: sustituye el art. 37 de la Ley 18.700 para que los registros electorales incluyan «a electores de ambos sexos indistintamente». Elimina un trato diferenciado por sexo en materia electoral, y los fundamentos invocan la igualdad entre hombres y mujeres: débil. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "4812-13",
+  "incluye": true,
+  "razon": "Objeto: modifica el subsidio familiar y la adopción (Chile Crece Contigo). El artículo tercero dispone que tendrá derecho a subsidio familiar la mujer embarazada: es una disposición expresa de maternidad, aunque reescriba un derecho que ya existía. Entra como débil. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "727-04",
+  "incluye": true,
+  "razon": "Objeto: autoriza erigir en Santiago el monumento «Mujeres en la Memoria». Es un homenaje a las mujeres como grupo, que visibiliza su papel, y entra como débil (precedente Mujer de Armas). No hay texto disponible, por eso la confianza es media. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "688-07",
+  "incluye": false,
+  "razon": "Objeto: amnistiar a los ascendientes que cometieron suposición de parto para dar estado civil de hijo legítimo al hijo de una hija menor de edad. Es una amnistía penal sobre filiación sin disposición de género; las madres solteras aparecen solo en los fundamentos. Validado por el desarrollador (28-11-2026)."
+ },
+ {
+  "boletin": "514-01",
+  "incluye": true,
+  "razon": "Objeto: ley indígena que crea la CONADI y sus fondos. Una disposición expresa ordena que su organización interna considere un Departamento de la Mujer Indígena: una estructura dirigida a las mujeres de un grupo, que apunta a su brecha. Aunque la ley sea de otra materia, esa disposición la hace entrar como débil. Validado por el desarrollador (28-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "49-06",
+  "incluye": false,
+  "razon": "Objeto: crear el Instituto Nacional de la Juventud, un tema de organización administrativa y juventud. Sin texto disponible; la materia «Instituto Nacional de la Mujer» que asignó el Senado no coincide con el título y parece un error. Validado por el desarrollador (28-11-2026)."
+ }
+]

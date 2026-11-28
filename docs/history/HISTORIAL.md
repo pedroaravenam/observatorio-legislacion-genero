@@ -1,5 +1,13 @@
 # Historial
 
+## 2026-11-28 — Cola del 28 validada, criterio agente-4d24a3e2 y reintento de descargas
+
+La noche del 28 reevaluó 115 proyectos sin fallos y dejó 31 casos límite. El desarrollador los validó con la evidencia de cada uno: 26 como propuso el agente y 5 discutidos. Cambiaron 514-01 (ley indígena: el articulado crea un Departamento de la Mujer Indígena; entra como débil), 4812-13 (el art. tercero da subsidio familiar a la mujer embarazada; débil), 18492-13 (solo nombra la conciliación; fuera) y 7533-07 (indulto propio para las mujeres condenadas; componente). 15243-07 se mantiene débil: solo ajusta un límite de edad. Los veredictos están en `veredictos-cola-2026-11-28.json` (25 incluye, 6 excluye); el ensayo en seco salió correcto.
+
+Retroalimentación al agente: tres reglas nuevas en `criterio.md` (disposición expresa para las mujeres dentro de una ley de otra materia, conciliación nombrada sin mujeres ni brecha, edad de consentimiento y orientación sexual) y cuatro casos de control (54 en total). La versión pasa a `agente-4d24a3e2`; con el temporizador detenido mientras se editaba, el agente acertó 5 de 5 casos discutidos, también en el nivel.
+
+514-01 y 4812-13 se habían decidido sin texto: el Senado devolvió un documento vacío para 13 proyectos antiguos esa noche, aunque el texto existe. Ahora la descarga se reintenta dos veces (a los 10 y 30 segundos) y, al reclasificar, una falla de descarga conserva la decisión anterior en vez de decidir solo con el título.
+
 ## 2026-11-27 — La noche reconoce el límite de uso de Claude (pendiente)
 
 La noche del 27 corrió dos veces (00:07, al reactivar el temporizador, y 03:00). En la primera, los 50 controles acertaron y la reevaluación decidió 97 de 115 antes de agotarse el cupo; los 18 restantes y los 115 de las 03:00 fallaron sin llegar a la API (uso 0). El script no lo reconoció como límite: cortaba la salida JSON de `claude` en 300 caracteres y el aviso venía después, en `result`. Así siguió llamando y terminó con «error (código 1)» en vez de detenerse. Ahora `resumenSalidaClaude` (lib.mjs) lee `result` y `api_error_status`, y una respuesta sin llamada a la API detiene la pasada con el código de límite (4); la noche lo informa como límite y retoma lo pendiente al día siguiente. Prueba nueva en `lib.test.mjs` (31 en verde). Los 52 casos del aviso ya se habían resuelto ese día: la cola está en 0.
