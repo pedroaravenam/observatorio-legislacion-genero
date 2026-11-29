@@ -1,5 +1,9 @@
 # Historial
 
+## 2026-11-29 — Veredictos de la cola del 28 aplicados en producción
+
+El desarrollador tomó un respaldo (`ingesta-20261129-0009.dump`, 33 MB, verificado en local y en R2) y aplicó los 31 veredictos de `veredictos-cola-2026-11-28.json` (25 incluye, 6 excluye). La base del sitio se publicó y la cola quedó en 0.
+
 ## 2026-11-28 — Cola del 28 validada, criterio agente-4d24a3e2 y reintento de descargas
 
 La noche del 28 reevaluó 115 proyectos sin fallos y dejó 31 casos límite. El desarrollador los validó con la evidencia de cada uno: 26 como propuso el agente y 5 discutidos. Cambiaron 514-01 (ley indígena: el articulado crea un Departamento de la Mujer Indígena; entra como débil), 4812-13 (el art. tercero da subsidio familiar a la mujer embarazada; débil), 18492-13 (solo nombra la conciliación; fuera) y 7533-07 (indulto propio para las mujeres condenadas; componente). 15243-07 se mantiene débil: solo ajusta un límite de edad. Los veredictos están en `veredictos-cola-2026-11-28.json` (25 incluye, 6 excluye); el ensayo en seco salió correcto.
