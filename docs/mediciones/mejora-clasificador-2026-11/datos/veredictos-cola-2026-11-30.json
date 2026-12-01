@@ -1,0 +1,137 @@
+[
+ {
+  "boletin": "17147-11",
+  "incluye": true,
+  "razon": "Objeto: reforma las Isapres: elimina las preexistencias y la discriminación por edad y sexo en los planes y crea un plan común. Eliminar la discriminación por sexo en los precios reduce de forma directa una brecha que encarecía la salud de las mujeres: componente. Validado por el desarrollador (30-11-2026).",
+  "grupo": "componente"
+ },
+ {
+  "boletin": "14597-29",
+  "incluye": true,
+  "razon": "Objeto: fija un plazo de 3 años para denunciar acoso sexual, discriminación y maltrato en el deporte, según el protocolo de la Ley 21.197. Refuerza un marco contra el acoso que nombra el acoso sexual de forma expresa, pero solo regula el procedimiento y no tipifica: entra como débil. Validado por el desarrollador (30-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "14161-11",
+  "incluye": true,
+  "razon": "Objeto: permite vender anticonceptivos sin receta médica durante una alerta sanitaria y hasta seis meses después. El articulado es neutro, pero los fundamentos invocan los derechos reproductivos de las mujeres (CEDAW). Como en la mamografía, el efecto recae sobre todo en mujeres: entra como débil. Validado por el desarrollador (30-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "13816-07",
+  "incluye": true,
+  "razon": "Objeto: reforma constitucional que consagra el derecho a la seguridad social con un pilar solidario y el principio de equidad de género. Los fundamentos dan como razón la brecha por maternidad y cuidados; entra como débil, según el precedente 1. Validado por el desarrollador (30-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "11788-15",
+  "incluye": false,
+  "razon": "Objeto: crea estacionamientos preferentes para embarazadas, adultos mayores y madres con hijos menores de tres años. Es un derecho de estacionamiento con las madres en una lista de beneficiarios; no reduce una brecha de género. Validado por el desarrollador (30-11-2026)."
+ },
+ {
+  "boletin": "11357-11",
+  "incluye": true,
+  "razon": "Objeto: prohíbe y tipifica como delito la esterilización permanente de menores con discapacidad. Es materia de discapacidad e infancia, pero los fundamentos dan como razón de la medida la esterilización forzada de mujeres y niñas con discapacidad (CEDAW) y su efecto en la autonomía reproductiva: débil. Validado por el desarrollador (30-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "11279-18",
+  "incluye": true,
+  "razon": "Objeto: agrega al conviviente civil entre quienes pueden pedir alimentos (art. 321 del Código Civil). Es derecho de familia y amplía la protección del AUC, que incluye a parejas del mismo sexo; igual que el precedente de los convivientes civiles, entra como débil. Validado por el desarrollador (30-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "10965-07",
+  "incluye": true,
+  "razon": "Objeto: excluye los arts. 65 a 69 al fijar la pena de la violación, la violación impropia y la violación con homicidio (arts. 361, 362 y 372 bis). No crea el delito: regula cómo se fija la pena de delitos cuyas víctimas son sobre todo mujeres. Entra como débil, igual que el precedente de los arts. 65-69. Validado por el desarrollador (30-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "10787-06",
+  "incluye": true,
+  "razon": "Objeto: deroga la rebaja especial de penas y beneficios en Isla de Pascua para los delitos de los Títulos VII (integridad sexual, familia) y IX del Código Penal. Regula beneficios penales para delitos sexuales en general y los fundamentos dan la violencia contra la mujer como razón: relación débil. Validado por el desarrollador (30-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "10756-11",
+  "incluye": false,
+  "razon": "Objeto: exige baños acondicionados en locales de atención de público para personas con discapacidad, adultos mayores, embarazadas y lactantes. Embarazadas y lactantes aparecen en una lista de beneficiarios de baños acondicionados; no reduce una brecha de género. Validado por el desarrollador (30-11-2026)."
+ },
+ {
+  "boletin": "10398-25",
+  "incluye": true,
+  "razon": "Objeto: prohíbe que los condenados por delitos sexuales se cambien nombre y apellido. No tipifica delitos; regula una consecuencia para los delitos sexuales en general, no solo contra menores. Por eso es relación débil, como el precedente del registro de prófugos. Validado por el desarrollador (30-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "10242-07",
+  "incluye": true,
+  "razon": "Objeto: agrega al Código Penal una agravante general cuando el delito sea una agresión a una mujer embarazada que el autor sabía embarazada. Hay una disposición expresa sobre la mujer embarazada y los fundamentos invocan la violencia contra la mujer: entra como débil, no como tema central. Validado por el desarrollador (30-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "10216-04",
+  "incluye": false,
+  "razon": "Objeto: exige que jardines y salas cuna pidan el consentimiento de ambos padres para exhibir fotos de niños en publicidad o web. Es derecho a la imagen e infancia; la sala cuna solo es el lugar regulado y la mención a las mujeres en los fundamentos es contexto general. Validado por el desarrollador (30-11-2026)."
+ },
+ {
+  "boletin": "10186-07",
+  "incluye": true,
+  "razon": "Objeto: aumenta las penas de violación y estupro, y declara imprescriptibles los delitos sexuales contra menores. Endurece la pena de la violación en general (art. 361), incluida la de mujeres adultas: componente. Validado por el desarrollador (30-11-2026).",
+  "grupo": "componente"
+ },
+ {
+  "boletin": "10154-07",
+  "incluye": true,
+  "razon": "Objeto: reforma la ley orgánica de partidos políticos (fines, democracia interna, afiliados, financiamiento). La paridad en las directivas y la participación política de las mujeres son disposiciones expresas que apuntan a una brecha: componente. Validado por el desarrollador (30-11-2026).",
+  "grupo": "componente"
+ },
+ {
+  "boletin": "9724-24",
+  "incluye": false,
+  "razon": "Objeto: fija el 3 de diciembre como día de la inclusión social y la no discriminación, centrado en la discapacidad. El género solo aparece en una enumeración genérica de los fundamentos, sin argumento de género ni disposición sobre él. Validado por el desarrollador (30-11-2026)."
+ },
+ {
+  "boletin": "9702-05",
+  "incluye": true,
+  "razon": "Objeto: permite usar en juicios de divorcio o nulidad la declaración de renta del cónyuge demandado para fijar la compensación económica. Aplica la regla de matrimonio y divorcio y el precedente 3536-18: facilita la compensación a quien cuidó a los hijos, sobre todo mujeres. Relación débil. Validado por el desarrollador (30-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "9119-18",
+  "incluye": false,
+  "razon": "Objeto: reemplaza la ley 19.620 y regula de nuevo la adopción nacional e internacional como forma de restituir derechos de niñas, niños y adolescentes. Es materia de infancia y familia; los fragmentos solo nombran a la madre o al padre sin tratarlos distinto, y no se ve una disposición de maternidad o de brecha de género. Validado por el desarrollador (30-11-2026)."
+ },
+ {
+  "boletin": "8846-02",
+  "incluye": false,
+  "razon": "Objeto: exige criterios de selección objetivos y no discriminatorios para ingresar a FF.AA., policías y Gendarmería, a raíz de la exclusión por talla y origen étnico. Es una cláusula general que no nombra el sexo ni el género; las tallas por sexo solo citan la norma vigente. Validado por el desarrollador (30-11-2026)."
+ },
+ {
+  "boletin": "8511-13",
+  "incluye": false,
+  "razon": "Objeto: rebaja el peso máximo de carga manual para los trabajadores en general (de 50 a 38 kg, y a 25 kg si la carga es frecuente). El límite de 20 kg para mujeres es la ley vigente y no cambia, y las cifras por sexo de los fundamentos son contexto técnico: queda fuera. Validado por el desarrollador (30-11-2026)."
+ },
+ {
+  "boletin": "8264-06",
+  "incluye": false,
+  "razon": "Objeto: bonificación por retiro voluntario para funcionarios municipales. Es materia de personal del Estado (bonos de retiro); las edades 60/65 replican la ley vigente y la opción de postergar el retiro de las funcionarias y el reparto proporcional de cupos son accesorios, como en precedentes excluidos. Validado por el desarrollador (30-11-2026)."
+ },
+ {
+  "boletin": "7639-07",
+  "incluye": false,
+  "razon": "Objeto: elimina la preferencia de los matrimonios en la adopción y permite adoptar a solteros, divorciados o viudos en igualdad. Texto neutro de familia; la mención a la mujer jefa de hogar en los fundamentos no basta. Validado por el desarrollador (30-11-2026)."
+ },
+ {
+  "boletin": "7338-07",
+  "incluye": true,
+  "razon": "Objeto: regula la inscripción automática, el Servicio Electoral y el sistema de votaciones. Además crea mesas mixtas: elimina la separación por sexo y los fundamentos invocan la igualdad entre hombres y mujeres, como en el precedente de registros únicos. Por eso entra como relación débil. Validado por el desarrollador (30-11-2026).",
+  "grupo": "debil"
+ },
+ {
+  "boletin": "913-07",
+  "incluye": true,
+  "razon": "Objeto: establecer la pena de muerte para la violación con homicidio y el homicidio a sueldo. Sanciona un delito cuyas víctimas son sobre todo mujeres, así que entra como débil según los precedentes. No hay texto del proyecto, por eso la confianza es baja. Validado por el desarrollador (30-11-2026).",
+  "grupo": "debil"
+ }
+]

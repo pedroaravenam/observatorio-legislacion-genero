@@ -1,5 +1,11 @@
 # Historial
 
+## 2026-11-30 — Cola del 29–30 validada y bloqueo de Cloudflare en los documentos del Senado
+
+Las noches del 28 al 30 corrieron sin fallos (controles 54/54 con `agente-4d24a3e2`; cambios respecto de la decisión anterior: 19, 13 y 2). El desarrollador validó los 24 casos de la cola: 18 como propuso el agente; 11788-15, 10756-11 y 7639-07 quedan fuera (beneficiarias en una lista o texto neutro, sin brecha), y 17147-11 (Isapres sin discriminación por sexo), 10154-07 (paridad en directivas de partidos) y 10186-07 (pena de violación, art. 361) suben a componente. Respaldo `ingesta-20261130-2247.dump`; veredictos aplicados (15 incluye, 9 excluye), base publicada y cola en 0.
+
+Desde el 30 el Senado responde a las descargas de documentos con un desafío de Cloudflare (HTTP 403, «Just a moment...»). No se intenta saltar. El clasificador lo trata como documento ilegible y decidiría solo con el título; queda pendiente tratarlo como falla transitoria.
+
 ## 2026-11-29 — Veredictos de la cola del 28 aplicados en producción
 
 El desarrollador tomó un respaldo (`ingesta-20261129-0009.dump`, 33 MB, verificado en local y en R2) y aplicó los 31 veredictos de `veredictos-cola-2026-11-28.json` (25 incluye, 6 excluye). La base del sitio se publicó y la cola quedó en 0.
