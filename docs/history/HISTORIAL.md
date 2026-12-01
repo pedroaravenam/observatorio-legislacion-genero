@@ -4,7 +4,7 @@
 
 Las noches del 28 al 30 corrieron sin fallos (controles 54/54 con `agente-4d24a3e2`; cambios respecto de la decisión anterior: 19, 13 y 2). El desarrollador validó los 24 casos de la cola: 18 como propuso el agente; 11788-15, 10756-11 y 7639-07 quedan fuera (beneficiarias en una lista o texto neutro, sin brecha), y 17147-11 (Isapres sin discriminación por sexo), 10154-07 (paridad en directivas de partidos) y 10186-07 (pena de violación, art. 361) suben a componente. Respaldo `ingesta-20261130-2247.dump`; veredictos aplicados (15 incluye, 9 excluye), base publicada y cola en 0.
 
-Desde el 30 el Senado responde a las descargas de documentos con un desafío de Cloudflare (HTTP 403, «Just a moment...»). Pasa también desde el VPS, así que no es un bloqueo de la IP local; un navegador sí descarga. No se intenta saltar. Antes, el clasificador lo trataba como documento ilegible y decidía solo con el título; ahora `esPaginaWeb` (lib.mjs) reconoce la página y el proyecto, nuevo o ya decidido, queda en espera. Prueba nueva en `lib.test.mjs` (32 en verde).
+Desde el 30 el Senado responde a las descargas de documentos con un desafío de Cloudflare (HTTP 403, «Just a moment...»). Pasa también desde el VPS, así que no es un bloqueo de la IP local; un navegador sí descarga. No se intenta saltar. Antes, el clasificador lo trataba como documento ilegible y decidía solo con el título; ahora `esPaginaWeb` (lib.mjs) reconoce la página y el proyecto, nuevo o ya decidido, queda en espera. Prueba nueva en `lib.test.mjs` (32 en verde). El desarrollador decidió esperar; si el bloqueo dura varios días, se buscará la forma de saltar la protección (excepción anotada en `AGENTS.md`).
 
 ## 2026-11-29 — Veredictos de la cola del 28 aplicados en producción
 

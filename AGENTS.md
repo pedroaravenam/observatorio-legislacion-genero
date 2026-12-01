@@ -26,7 +26,7 @@ Instrucciones para cualquier agente (Claude Code, Codex, OMP, opencode, Gemini).
 - **Contenedores de prueba:** eliminar con `rm -fv` (los volúmenes anónimos se acumulan y llenan el disco). No usar `prune` en Podman: borra también volúmenes con nombre de otros proyectos.
 - **`wrangler`:** los comandos de objetos de R2 necesitan `--remote`; sin él escriben en un R2 simulado en disco y parecen funcionar.
 - **Servicio del Senado:** cuando falla, `wspublico/tramitacion.php` tarda 30 segundos en responder. Al sondearlo, esperar al menos 60.
-- No simular un navegador para saltar protecciones de un sitio (`camara.cl` rechaza las consultas automatizadas).
+- No simular un navegador para saltar protecciones de un sitio (`camara.cl` rechaza las consultas automatizadas). **Excepción decidida por el desarrollador (2026-11-30):** si el bloqueo de Cloudflare a los documentos del Senado dura varios días, se buscará la forma de saltar esa protección.
 - **Secretos:** nunca imprimirlos (`~/.config/observatorio-genero/respaldo.clave`, tokens, llaves). Se piden por pantalla en la terminal del desarrollador.
 - **Consumo de contexto:** las respuestas de las fuentes son grandes; guardar en archivo e imprimir solo un resumen.
 
