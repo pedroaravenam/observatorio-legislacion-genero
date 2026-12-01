@@ -139,6 +139,16 @@ export function validarDecision(o) {
 }
 
 /** ¿El mensaje de error del CLI indica que se agotó el límite de uso de la cuenta? */
+/**
+ * ¿La respuesta es una página web en vez de un documento? Pasa cuando el Senado pone un desafío de Cloudflare
+ * («Just a moment...», HTTP 403) delante de las descargas, como desde el 30 de noviembre de 2026. No es un documento
+ * ilegible: es un bloqueo, y el proyecto debe esperar en vez de decidirse solo con el título.
+ */
+export function esPaginaWeb(bytes) {
+	const inicio = Buffer.from(bytes.subarray(0, 512)).toString('latin1').replace(/^\uFEFF|^\xEF\xBB\xBF/, '').trimStart().toLowerCase();
+	return inicio.startsWith('<!doctype html') || inicio.startsWith('<html') || inicio.startsWith('<head') || inicio.startsWith('<?xml') && inicio.includes('<html');
+}
+
 export function esLimiteDeUso(mensaje) {
 	return /hit your limit|usage limit|rate.?limit|quota|\b429\b|overloaded|too many requests/i.test(String(mensaje));
 }

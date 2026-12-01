@@ -1,7 +1,7 @@
 // Pruebas de las funciones puras del clasificador. Uso: node --test despliegue/clasificador/
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { extraerArticulado, construirEvidencia, contarLexico, esLimiteDeUso, resumenSalidaClaude, textoRtf, fila, fragmentos, leerCsv, nivelSenal, normalizarIgualLargo, validarDecision, versionAgente } from './lib.mjs';
+import { extraerArticulado, construirEvidencia, contarLexico, esLimiteDeUso, esPaginaWeb, resumenSalidaClaude, textoRtf, fila, fragmentos, leerCsv, nivelSenal, normalizarIgualLargo, validarDecision, versionAgente } from './lib.mjs';
 
 test('normalizar conserva el largo y quita tildes', () => {
 	const t = 'Violación y Género: ¿Año nuevo?';
@@ -286,4 +286,14 @@ test('los fragmentos reservan lugar al núcleo de género aunque otros términos
 	const f = fragmentos(t, contarLexico(t).posiciones, 6, 120);
 	assert.ok(f.some((v) => v.includes('hombres y mujeres')), 'el pasaje de la brecha debe estar entre los fragmentos');
 	assert.ok(f.length <= 6);
+});
+
+test('esPaginaWeb reconoce el desafío de Cloudflare y no confunde documentos', () => {
+	const cf = Buffer.from('<!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title>');
+	assert.equal(esPaginaWeb(cf), true);
+	assert.equal(esPaginaWeb(Buffer.from('\n  <html><body>error</body></html>')), true);
+	assert.equal(esPaginaWeb(Buffer.from('%PDF-1.7\n...')), false);
+	assert.equal(esPaginaWeb(Buffer.from([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1])), false);
+	assert.equal(esPaginaWeb(Buffer.from('{\\rtf1\\ansi')), false);
+	assert.equal(esPaginaWeb(Buffer.from('PK\x03\x04')), false);
 });

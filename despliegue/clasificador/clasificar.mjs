@@ -20,7 +20,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { extraerArticulado, esCasoLimite, SQL_COLA, SQL_PUBLICADOS_LIMITE, SQL_VALIDADOS, bloqueEjemplos, ejemplosParecidos, resumenAcuerdo, sqlEncolar, sqlEncolarPublicados, sqlResolver, SQL_EJEMPLOS_V5, sqlAplicarV5, sqlConteoAplicarV5, SQL_INFORME_V5, SQL_VERSIONES_V5, informeCruceMarkdown, sqlCruce, construirEvidencia, contarLexico, esLimiteDeUso, resumenSalidaClaude, fila, fragmentos, informeV5Markdown, leerCsv, nivelSenal, sqlMuestraAzar, sqlPrioridadV5, sqlReclasificar, textoRtf, validarDecision, versionAgente } from './lib.mjs';
+import { extraerArticulado, esCasoLimite, SQL_COLA, SQL_PUBLICADOS_LIMITE, SQL_VALIDADOS, bloqueEjemplos, ejemplosParecidos, resumenAcuerdo, sqlEncolar, sqlEncolarPublicados, sqlResolver, SQL_EJEMPLOS_V5, sqlAplicarV5, sqlConteoAplicarV5, SQL_INFORME_V5, SQL_VERSIONES_V5, informeCruceMarkdown, sqlCruce, construirEvidencia, contarLexico, esLimiteDeUso, esPaginaWeb, resumenSalidaClaude, fila, fragmentos, informeV5Markdown, leerCsv, nivelSenal, sqlMuestraAzar, sqlPrioridadV5, sqlReclasificar, textoRtf, validarDecision, versionAgente } from './lib.mjs';
 import { TEMAS } from '../../sitio/src/lib/temas.ts';
 
 const ejecutar = promisify(execFile);
@@ -123,6 +123,7 @@ async function descargarTexto(url) {
 		await ejecutar('curl', ['-sL', '-A', 'Mozilla/5.0', '--max-time', '90', '-o', archivo, url]);
 		const bytes = readFileSync(archivo);
 		if (bytes.length < 100) return { texto: null, motivo: 'el Senado aún no publica el documento', transitorio: true };
+		if (esPaginaWeb(bytes)) return { texto: null, motivo: 'el Senado bloqueó la descarga (devolvió una página web, no el documento)', transitorio: true, bloqueado: true };
 		let texto;
 		if (bytes.subarray(0, 5).toString() === '%PDF-') {
 			await ejecutar('pdftotext', ['-layout', archivo, join(dir, 'd.txt')], { timeout: 120_000 });
@@ -258,7 +259,9 @@ async function enParalelo(items, trabajo) {
 
 /** Clasifica un proyecto: lee su texto y consulta al agente. Devuelve null si conviene esperar al texto. */
 async function clasificarUno(p, { esperarTexto, conservarSiFalla = false }) {
-	const { texto, motivo, transitorio } = await obtenerTexto(p.url);
+	const { texto, motivo, transitorio, bloqueado } = await obtenerTexto(p.url);
+	// Si el Senado bloquea la descarga no se decide nada, ni siquiera un proyecto nuevo: se reintenta otra noche.
+	if (!texto && bloqueado) return { boletin: p.boletin, espera: motivo };
 	const dias = (Date.now() - Date.parse(p.fecha_ingreso)) / 86_400_000;
 	if (!texto && esperarTexto && dias < DIAS_ESPERA_TEXTO) return { boletin: p.boletin, espera: motivo };
 	// Al revisar una decisión ya tomada, una falla de descarga no justifica decidir de nuevo solo con el título:
