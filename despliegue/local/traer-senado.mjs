@@ -58,7 +58,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 	if (!buenas) process.exit(1);
 	if (!process.argv.includes('--sin-subir')) {
 		try {
-			await ejecutar('rsync', ['-t', '--include=fecha-*.xml', '--exclude=*', `${carpeta}/`, `${vps}:${destino}/`]);
+			await ejecutar('rsync', ['-rt', '--include=fecha-*.xml', '--exclude=*', `${carpeta}/`, `${vps}:${destino}/`]);
 		} catch (e) {
 			console.error(`No se pudo copiar al VPS: ${e.message}`);
 			process.exit(2);
