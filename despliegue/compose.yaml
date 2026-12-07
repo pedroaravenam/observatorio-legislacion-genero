@@ -60,12 +60,26 @@ services:
       - --password=${POSTGRES_PASSWORD}
       - update
 
+  # Puente del Senado: sirve respuestas ya descargadas desde la máquina del desarrollador (ver puente-senado/).
+  # Solo se usa si en .env se define URL_SENADO=http://puente:8080/wspublico/tramitacion.php
+  puente:
+    image: node:22-slim
+    profiles: [trabajos]
+    working_dir: /app
+    command: ["node", "servidor.mjs"]
+    volumes:
+      - ./puente-senado/servidor.mjs:/app/servidor.mjs:ro
+      - ./spool:/spool:ro
+    networks: [interna]
+    mem_limit: 64m
+
   ingesta:
     image: observatorio-ingesta:${VERSION}
     profiles: [trabajos]
     depends_on:
       db: { condition: service_healthy }
     environment:
+      Fuentes__Senado__UrlServicio: ${URL_SENADO:-https://tramitacion.senado.cl/wspublico/tramitacion.php}
       ConnectionStrings__Observatorio: Host=db;Database=observatorio;Username=observatorio;Password=${POSTGRES_PASSWORD};GssEncryptionMode=Disable
     networks: [interna, salida]
     mem_limit: 512m

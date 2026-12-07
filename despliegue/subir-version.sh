@@ -17,7 +17,7 @@ for imagen in sitio exportador ingesta; do
     "bash -o pipefail -c 'gunzip | sudo -n docker load -q >/dev/null' && sudo -n docker tag localhost/observatorio-$imagen:$version observatorio-$imagen:$version && sudo -n docker rmi localhost/observatorio-$imagen:$version >/dev/null"
 done
 
-tar -C despliegue -cf - compose.yaml trabajo.sh alertar.sh alerta.conf.ejemplo systemd | ssh -o BatchMode=yes "$vps" 'sudo -n tar -C /opt/observatorio -xf - --no-same-owner'
+tar -C despliegue -cf - compose.yaml trabajo.sh puente-senado alertar.sh alerta.conf.ejemplo systemd | ssh -o BatchMode=yes "$vps" 'sudo -n tar -C /opt/observatorio -xf - --no-same-owner'
 tar -C db -cf - changelog | ssh -o BatchMode=yes "$vps" 'sudo -n tar -C /opt/observatorio -xf - --no-same-owner'
 ssh -o BatchMode=yes "$vps" "cd /opt/observatorio && sudo -n sed -i 's/^VERSION=.*/VERSION=$version/' .env && sudo -n docker compose -p observatorio up -d --wait --wait-timeout 120 sitio && sudo -n docker compose -p observatorio ps --format '{{.Name}} {{.Image}} {{.Status}}'"
 echo "versión $version en $vps"

@@ -1,0 +1,9 @@
+[Unit]
+Description=Observatorio de Legislación de Género: Trae las consultas del Senado con Firefox y las copia al VPS (Cloudflare bloquea al VPS)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/node %h/Desarrollo/observatorio-legislativo-abierto/despliegue/local/traer-senado.mjs
+TimeoutStartSec=30min

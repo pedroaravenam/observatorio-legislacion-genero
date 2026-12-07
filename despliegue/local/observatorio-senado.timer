@@ -1,0 +1,10 @@
+[Unit]
+Description=Observatorio de Legislación de Género: Consultas del Senado para el VPS (08:00, hora de Chile, antes de la ingesta de las 09:00)
+
+[Timer]
+OnCalendar=*-*-* 08:00 America/Santiago
+Persistent=true
+RandomizedDelaySec=2min
+
+[Install]
+WantedBy=timers.target

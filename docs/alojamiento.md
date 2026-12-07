@@ -169,3 +169,13 @@ Límites: esta máquina es hoy el único destino. Si se pierden el VPS y esta m�
 - El VPS guarda también la firma electrónica de Centro Alma (Atendia). El observatorio no comparte redes ni volúmenes con Atendia.
 - **Disponibilidad de las fuentes**, medida desde la máquina local: 94,7 % en la Cámara, 93,6 % en el Senado y 81,8–98,8 % en la BCN. Afecta solo a los enlaces de documentos completos.
 - **Lectura desde el navegador:** la Cámara permite CORS abierto; el Senado no envía cabeceras CORS y la BCN solo autoriza `bcn.cl`. Por eso el sitio no consulta las fuentes desde el navegador.
+
+## Puente del Senado (desde el 7 de diciembre de 2026)
+
+Cloudflare bloquea al VPS (incluso a Firefox sin interfaz; medido el 7-12), así que la ingesta diaria no lee del Senado sino de un puente:
+
+- `despliegue/local/traer-senado.mjs` (esta máquina, temporizador `observatorio-senado` a las 08:00) baja con Firefox sin interfaz las consultas por fecha que pide la ingesta (hoy-21 a hoy-14) y las copia con `rsync` a `/opt/observatorio/spool` del VPS.
+- `despliegue/puente-senado/servidor.mjs` (servicio `puente` de Compose, solo red interna) las sirve con la forma de `tramitacion.php`.
+- La ingesta lee del puente cuando `.env` del VPS tiene `URL_SENADO=http://puente:8080/wspublico/tramitacion.php`. Para volver al Senado directo, borrar esa línea.
+- Limitación: solo cubre la consulta diaria por fecha. La carga completa (`observatorio-completa`) sigue fallando mientras dure el bloqueo.
+- Si esta máquina está apagada a las 08:00 la ingesta del día falla y alerta; el temporizador es `Persistent`.

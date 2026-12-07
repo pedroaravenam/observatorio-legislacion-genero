@@ -23,6 +23,8 @@ flock -w 43200 9 || { echo 'Otro trabajo del Observatorio sigue corriendo.' >&2;
 compose=(docker compose -p observatorio --profile trabajos)
 "${compose[@]}" up -d db
 "${compose[@]}" run --rm migraciones >/dev/null
+# Con URL_SENADO en .env la ingesta lee del puente (respuestas traídas desde la máquina del desarrollador).
+if grep -q '^URL_SENADO=http://puente' .env 2>/dev/null; then "${compose[@]}" up -d puente; fi
 if [[ -n "$variable" ]]; then
   "${compose[@]}" run --rm -e "$variable=true" ingesta
 fi
