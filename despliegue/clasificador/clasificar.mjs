@@ -21,6 +21,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { extraerArticulado, esCasoLimite, SQL_COLA, SQL_PUBLICADOS_LIMITE, SQL_VALIDADOS, bloqueEjemplos, ejemplosParecidos, resumenAcuerdo, sqlEncolar, sqlEncolarPublicados, sqlResolver, SQL_EJEMPLOS_V5, sqlAplicarV5, sqlConteoAplicarV5, SQL_INFORME_V5, SQL_VERSIONES_V5, informeCruceMarkdown, sqlCruce, construirEvidencia, contarLexico, esLimiteDeUso, esPaginaWeb, resumenSalidaClaude, fila, fragmentos, informeV5Markdown, leerCsv, nivelSenal, sqlMuestraAzar, sqlPrioridadV5, sqlReclasificar, textoRtf, validarDecision, versionAgente } from './lib.mjs';
+import { descargarConNavegador, cerrarNavegador } from './descarga-senado.mjs';
 import { TEMAS } from '../../sitio/src/lib/temas.ts';
 
 const ejecutar = promisify(execFile);
@@ -121,7 +122,9 @@ async function descargarTexto(url) {
 	try {
 		const archivo = join(dir, 'documento');
 		await ejecutar('curl', ['-sL', '-A', 'Mozilla/5.0', '--max-time', '90', '-o', archivo, url]);
-		const bytes = readFileSync(archivo);
+		let bytes = readFileSync(archivo);
+		// Si Cloudflare bloquea `curl`, se reintenta con Firefox sin interfaz (pasa el desafío; ver descarga-senado.mjs).
+		if (bytes.length >= 100 && esPaginaWeb(bytes) && await descargarConNavegador(url, archivo).catch(() => false)) bytes = readFileSync(archivo);
 		if (bytes.length < 100) return { texto: null, motivo: 'el Senado aún no publica el documento', transitorio: true };
 		if (esPaginaWeb(bytes)) return { texto: null, motivo: 'el Senado bloqueó la descarga (devolvió una página web, no el documento)', transitorio: true, bloqueado: true };
 		let texto;
@@ -724,3 +727,4 @@ try {
 	console.error(`Error: ${e.message}`);
 	process.exitCode = 1;
 }
+await cerrarNavegador();
