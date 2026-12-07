@@ -53,8 +53,8 @@ for rev in "${trabajadores[@]}"; do puerta "$rev"; puede[$rev]=$?; done
 # 2. Proyectos nuevos y decisiones del agente con un criterio anterior (siempre con Claude, que es lo que pasa la puerta del criterio).
 if [[ ${puede[claude]:-9} == 0 ]]; then
   # Lo decidido con un criterio anterior se repasa en tandas de TANDA_REPASO (50) por noche, primero lo publicado, más PRIORIDAD_V5 (50) inclusiones de la lista v5 por orden de prioridad (primero las que el agente dudó, luego las de temas sensibles), más MUESTRA_AZAR (15) proyectos al azar de la lista v5 (inclusiones y exclusiones por defecto).
-  # Los proyectos nuevos también van por tandas (TANDA_NUEVOS, 60 por noche, los más antiguos primero): tras el puente del 7 de diciembre de 2026 entraron 254 de golpe y el resto se retoma la noche siguiente.
-  for modo in "pendientes --max ${TANDA_NUEVOS:-60}" "pendientes --reclasificar --max ${TANDA_REPASO:-50} --prioridad ${PRIORIDAD_V5:-50} --azar ${MUESTRA_AZAR:-15}"; do
+  # Los proyectos nuevos también van por tandas (TANDA_NUEVOS, 85 por noche: 254 en tres noches, los más antiguos primero): tras el puente del 7 de diciembre de 2026 entraron 254 de golpe y el resto se retoma la noche siguiente.
+  for modo in "pendientes --max ${TANDA_NUEVOS:-85}" "pendientes --reclasificar --max ${TANDA_REPASO:-50} --prioridad ${PRIORIDAD_V5:-50} --azar ${MUESTRA_AZAR:-15}"; do
     REVISOR=claude "${nodo[@]}" $modo >"$tmp/paso.log" 2>&1
     c=$?
     cat "$tmp/paso.log" >>"$registro"
