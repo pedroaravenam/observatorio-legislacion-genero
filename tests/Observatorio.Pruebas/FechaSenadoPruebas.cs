@@ -109,6 +109,40 @@ public class FechaSenadoPruebas : IAsyncLifetime
         }
     }
 
+    [TheoryConBaseDatos]
+    [InlineData(null, false, 8)]  // Sin consulta previa: solo la ventana normal.
+    [InlineData(16, false, 8)]    // Última exitosa hace más de 14 días: solo la ventana normal.
+    [InlineData(3, false, 19)]    // De 21 a 3 días: nunca más reciente que la última exitosa.
+    [InlineData(1, true, 9)]      // La primera fecha reciente (13 días) ya responde.
+    public async Task ConLaVentanaRechazadaPruebaFechasRecientesSinSaltarDias(int? diasDesdeUltima, bool responde, int consultas)
+    {
+        var hoy = new DateOnly(2026, 10, 29);
+        if (diasDesdeUltima is { } dias)
+        {
+            await using var db = BaseDeDatos.NuevoContexto();
+            db.Ejecuciones.Add(new EjecucionIngesta
+            {
+                Proceso = IngestaFechaSenado.Proceso, Parametros = "previa", Estado = EstadoEjecucion.Exitosa,
+                Inicio = new DateTimeOffset(hoy.AddDays(-dias), new TimeOnly(12, 0), TimeSpan.Zero),
+            });
+            await db.SaveChangesAsync();
+        }
+        var rechazo = "<div>No existe el n&uacute;mero de bolet&iacute;n solicitado</div>"u8.ToArray();
+        byte[][] respuestas = responde ? [.. Enumerable.Repeat(rechazo, 8), LoteReal()] : [rechazo];
+        var fuente = new SenadoPorFechaSimulado(respuestas);
+        await using (var db = BaseDeDatos.NuevoContexto())
+        {
+            var ingesta = new IngestaFechaSenado(fuente.Cliente(), db,
+                new NormalizadorSenado(db, TimeProvider.System), TimeProvider.System);
+            if (responde)
+                Assert.Contains("ventana=13", (await ingesta.EjecutarAsync(hoy, CancellationToken.None)).Parametros,
+                    StringComparison.Ordinal);
+            else
+                await Assert.ThrowsAsync<FuenteSenadoException>(() => ingesta.EjecutarAsync(hoy, CancellationToken.None));
+        }
+        Assert.Equal(consultas, fuente.Consultas.Count);
+    }
+
     [FactConBaseDatos]
     public async Task LoteIncompletoGuardaRespuestaFallidaSinCrearProyectos()
     {

@@ -12,7 +12,7 @@ find "$T" \( -name bin -o -name obj \) -prune -exec rm -rf {} + 2>/dev/null
 docker network create "$red" >/dev/null
 docker run -d --name "$red-db" --network "$red" -e POSTGRES_DB=observatorio -e POSTGRES_USER=observatorio -e POSTGRES_PASSWORD=ci postgres:17 >/dev/null
 for _ in $(seq 40); do docker exec "$red-db" pg_isready -U observatorio >/dev/null 2>&1 && break; sleep 1; done
-docker run --rm --network "$red" -v "$T/db/changelog:/liquibase/changelog:ro,z" liquibase/liquibase:4.33.0 \
+docker run --rm --network "$red" -v "$T/db/changelog:/liquibase/changelog:ro,z" docker.io/liquibase/liquibase:4.33.0 \
   --changelog-file=changelog/raiz.yaml --url="jdbc:postgresql://$red-db:5432/observatorio" --username=observatorio --password=ci update 2>&1 | grep -E "successfully|ERROR" | head -3
 docker run --rm --network "$red" -v "$T:/fuente:z" -w /fuente \
   -e OBSERVATORIO_PRUEBAS_BD="Host=$red-db;Database=observatorio;Username=observatorio;Password=ci;GssEncryptionMode=Disable" \

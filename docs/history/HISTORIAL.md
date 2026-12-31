@@ -1,5 +1,9 @@
 # Historial
 
+## 2026-12-30 — La consulta diaria prueba fechas más recientes cuando el Senado rechaza la ventana normal
+
+Si las fechas de 14 a 21 días atrás vienen rechazadas, la ingesta sigue hasta la fecha de la última consulta diaria exitosa, y el puente trae esas fechas. Medido el 30: `fecha=X` entrega lo movido desde X. Respondió en 1 s desde el 29, en 5 s desde el 23 (12 proyectos) y en 27 s desde el 17 (158), junto al límite de 30 s en que aparece «No existe». Es probable que las consultas amplias venzan en el Senado, pero no está comprobado. Falta publicar la ingesta en el VPS.
+
 ## 2026-12-30 — El Senado confirma que no habrá excepciones y la consulta diaria falló del 26 al 29 (sin cambio de código)
 
 El desarrollador consultó al Senado por su formulario web. La Unidad de Vinculación Ciudadana respondió el 30 que los controles pueden exigir verificación a las consultas automatizadas aunque sean de bajo volumen y declaren su agente de usuario, que los datos abiertos no están concebidos para consumo masivo, y que no hay excepciones, procedimiento de autorización ni vía alternativa para aplicaciones de terceros. Esperar a que levanten el bloqueo deja de ser una expectativa razonable.

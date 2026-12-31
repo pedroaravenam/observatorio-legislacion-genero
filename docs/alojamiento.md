@@ -174,8 +174,9 @@ Límites: esta máquina es hoy el único destino. Si se pierden el VPS y esta m�
 
 Cloudflare bloquea al VPS (incluso a Firefox sin interfaz; medido el 7-12), así que la ingesta diaria no lee del Senado sino de un puente:
 
-- `despliegue/local/traer-senado.mjs` (esta máquina, temporizador `observatorio-senado` a las 08:00) baja con Firefox sin interfaz las consultas por fecha que pide la ingesta (hoy-21 a hoy-14) y las copia con `rsync` a `/opt/observatorio/spool` del VPS.
+- `despliegue/local/traer-senado.mjs` (esta máquina, temporizador `observatorio-senado` a las 08:00) baja con Firefox sin interfaz las consultas por fecha que pide la ingesta (hoy-21 a hoy-14, y fechas más recientes si todas vienen rechazadas) y las copia con `rsync` a `/opt/observatorio/spool` del VPS.
 - `despliegue/puente-senado/servidor.mjs` (servicio `puente` de Compose, solo red interna) las sirve con la forma de `tramitacion.php`.
 - La ingesta lee del puente cuando `.env` del VPS tiene `URL_SENADO=http://puente:8080/wspublico/tramitacion.php`. Para volver al Senado directo, borrar esa línea.
+- Consultas rechazadas: el Senado responde «No existe el número de boletín» a los 30 s cuando el rango de fechas es amplio (probablemente vence un límite propio, no comprobado). Si rechaza de hoy-21 a hoy-14, la ingesta prueba fechas más recientes sin pasar de la última consulta diaria exitosa. En ese modo, un trámite registrado tarde con fecha anterior a la consultada no se ve hasta que vuelva la ventana normal o la carga completa.
 - Limitación: solo cubre la consulta diaria por fecha. La carga completa (`observatorio-completa`) sigue fallando mientras dure el bloqueo.
 - Si esta máquina está apagada a las 08:00 la ingesta del día falla y alerta; el temporizador es `Persistent`.

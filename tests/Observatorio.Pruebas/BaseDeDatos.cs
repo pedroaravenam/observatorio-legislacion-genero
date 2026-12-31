@@ -8,6 +8,11 @@ namespace Observatorio.Pruebas;
 /// Requieren OBSERVATORIO_PRUEBAS_BD (cadena de conexión). Sin ella se omiten, salvo que
 /// OBSERVATORIO_PRUEBAS_EXIGIR_BD=1, como en la integración continua: ahí una omisión sería un falso verde.
 /// </summary>
+public sealed class TheoryConBaseDatosAttribute : TheoryAttribute
+{
+    public TheoryConBaseDatosAttribute() => Skip = new FactConBaseDatosAttribute().Skip;
+}
+
 public sealed class FactConBaseDatosAttribute : FactAttribute
 {
     public FactConBaseDatosAttribute()

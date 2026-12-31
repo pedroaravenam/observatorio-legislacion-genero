@@ -20,10 +20,21 @@ public sealed class IngestaFechaSenado(
 
     public async Task<EjecucionIngesta> EjecutarAsync(DateOnly hoy, CancellationToken ct)
     {
+        // La ventana normal es de 21 a 14 días. El Senado rechaza a veces las consultas amplias, y entonces se prueban
+        // fechas más recientes, sin pasar de la última consulta diaria exitosa para no saltarse días.
+        var ultima = await db.Ejecuciones.AsNoTracking()
+            .Where(x => x.Proceso == Proceso && x.Estado == EstadoEjecucion.Exitosa)
+            .MaxAsync(x => (DateTimeOffset?)x.Inicio, ct).ConfigureAwait(false);
+        var minimo = 14;
+        if (ultima is { } inicio)
+        {
+            var enChile = TimeZoneInfo.ConvertTime(inicio, TimeZoneInfo.FindSystemTimeZoneById("America/Santiago"));
+            minimo = Math.Clamp(hoy.DayNumber - DateOnly.FromDateTime(enChile.DateTime).DayNumber, 1, 14);
+        }
         var ejecucion = new EjecucionIngesta
         {
             Proceso = Proceso,
-            Parametros = $"dia={hoy:yyyy-MM-dd};ventana=21..14",
+            Parametros = $"dia={hoy:yyyy-MM-dd};ventana=21..{minimo}",
             Inicio = reloj.GetUtcNow(),
             Estado = EstadoEjecucion.EnCurso,
         };
@@ -35,7 +46,7 @@ public sealed class IngestaFechaSenado(
             var hayBase = await db.Ejecuciones.AsNoTracking().AnyAsync(x =>
                 (x.Proceso == Proceso || x.Proceso == IngestaCompletaSenado.Proceso) &&
                 x.Estado == EstadoEjecucion.Exitosa, ct).ConfigureAwait(false);
-            for (var dias = 21; dias >= 14; dias--)
+            for (var dias = 21; dias >= minimo; dias--)
             {
                 var fechaDesde = hoy.AddDays(-dias);
                 var respuesta = await cliente.ConsultarFechaAsync(fechaDesde, ct).ConfigureAwait(false);
@@ -80,7 +91,7 @@ public sealed class IngestaFechaSenado(
                 break;
             }
             if (ejecucion.Estado != EstadoEjecucion.Exitosa)
-                throw new FuenteSenadoException("El Senado rechazó todas las fechas de la ventana mínima de 14 días.");
+                throw new FuenteSenadoException($"El Senado rechazó todas las fechas desde hace 21 hasta {minimo} días.");
             await EstadoFuenteSenado.RegistrarAsync(db, Proceso, reloj.GetUtcNow(), null, ct).ConfigureAwait(false);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
