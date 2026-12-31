@@ -4,7 +4,7 @@
 
 Publicado con «Publicar en el VPS»: sitio sano e imagen de ingesta `cf8ee81`. Todavía no corre una consulta diaria con ella.
 
-Por decisión del desarrollador los horarios parten a las 06:00: respaldo y puente 06:00, consulta diaria 06:20, parlamentarios 06:30, noche 06:40, aviso de atraso 07:00 y carga completa 07:30 (al final porque, cuando funciona, retiene el cerrojo unas nueve horas). En esta máquina quedaron instalados. En el VPS faltan: `despliegue/local/programar-vps.sh --aplicar`. Se desactivó `observatorio-clasificar` (09:30), que repetía el trabajo de la noche.
+Por decisión del desarrollador los horarios parten a las 06:00: respaldo y puente 06:00, consulta diaria 06:20, parlamentarios 06:30, noche 06:40, aviso de atraso 07:00 y carga completa 07:30 (al final porque, cuando funciona, retiene el cerrojo unas nueve horas). En esta máquina quedaron instalados. En el VPS los instaló el desarrollador el 30 con `despliegue/local/programar-vps.sh --aplicar`, y las próximas ejecuciones quedaron el 31 entre las 06:21 y las 07:33. Se desactivó `observatorio-clasificar` (09:30), que repetía el trabajo de la noche.
 
 Al instalar, `daemon-reload` disparó la tarea de la noche como ejecución atrasada y se detuvo a los 11 segundos, sin llamadas al agente. Para adelantar un temporizador con `Persistent=true`, primero detenerlo, luego tocar su marca, recargar y arrancarlo.
 
