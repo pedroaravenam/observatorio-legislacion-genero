@@ -1,5 +1,13 @@
 # Historial
 
+## 2026-12-30 — El Senado confirma que no habrá excepciones y la consulta diaria falló del 26 al 29 (sin cambio de código)
+
+El desarrollador consultó al Senado por su formulario web. La Unidad de Vinculación Ciudadana respondió el 30 que los controles pueden exigir verificación a las consultas automatizadas aunque sean de bajo volumen y declaren su agente de usuario, que los datos abiertos no están concebidos para consumo masivo, y que no hay excepciones, procedimiento de autorización ni vía alternativa para aplicaciones de terceros. Esperar a que levanten el bloqueo deja de ser una expectativa razonable.
+
+Medido el 30: `curl` recibe el desafío de Cloudflare (HTTP 403) en `senado.cl` y en la API desde la máquina local, y en la API desde el VPS. El puente con Firefox trajo sus 8 respuestas. La carga completa volvió a fallar (la última completa es del 14-11).
+
+Problema aparte del bloqueo: la consulta diaria falló del 26 al 29 con «el Senado rechazó todas las fechas de la ventana mínima» (monitor, issue #3). El puente entregó las respuestas, pero el Senado contesta «No existe el número de boletín» a fechas de 14 a 21 días atrás. El 30 funcionó solo con la última de las 8 (16-12, 165 proyectos). La causa no se conoce.
+
 ## 2026-12-07 — El clasificador descarga los documentos del Senado con Firefox (bloqueo de Cloudflare)
 
 Atraso de una semana: desde el 30-11 Cloudflare bloquea todo `senado.cl` (API y documentos) con un desafío 403, desde esta máquina y el VPS. La consulta diaria y la carga completa del VPS fallan cada día; la noche del clasificador no decidía nada (114 en espera). Medición del 7-12: curl (con otros User-Agent o HTTP/1.1), Chromium y Chrome sin interfaz reciben el desafío; **Firefox sin interfaz pasa** (ficha por boletín, consulta por fecha y un PDF de 1,9 MB). No se sabe por qué pasa Firefox ni si pasaría desde la IP del VPS. Cambio: `despliegue/clasificador/descarga-senado.mjs`; `descargarTexto` reintenta con Firefox si curl recibe la página de bloqueo. Pendiente: la ingesta del VPS.

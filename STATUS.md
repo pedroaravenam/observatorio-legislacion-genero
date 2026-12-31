@@ -56,6 +56,8 @@ Arquitectura: todo en el VPS Hetzner compartido con Atendia, Compose `observator
 
 ## Riesgos activos
 
+- **El bloqueo del Senado no se va a levantar por solicitud (respuesta del 30-12):** no hay excepciones ni vía para aplicaciones de terceros. El puente con Firefox pasa a ser la única fuente y puede dejar de funcionar cualquier día.
+- **La consulta por fecha falla por ratos:** del 26 al 29-12 el Senado rechazó todas las fechas de 14 a 21 días atrás. El 30 funcionó solo con la fecha del 16-12. Causa desconocida.
 - **El servicio de datos del Senado puede volver a caer.** Entre el 4 y el 9 de noviembre de 2026 `wspublico/tramitacion.php` respondió «No existe el número de boletín solicitado» tras 30 segundos; volvió el 10 sin aviso. Mientras falla, el sitio conserva los últimos datos, la alerta de atraso llega por correo y Actualidad lo avisa. No hay fuente de respaldo.
 - El texto de la portada es interpretación del Observatorio sobre cifras calculadas; las pruebas de consistencia no cubren las cifras de la portada ni los bloques nuevos de Panorama (niveles, en tramitación, leyes por sexo de quienes firman).
 - VPS compartido con RAM justa (swap en uso) y con la firma electrónica de Centro Alma. Redes y volúmenes separados. El Caddy es de la plataforma educativa: si la recrea desde otra copia de su Compose, el observatorio pierde la red `observatorio-edge`.
