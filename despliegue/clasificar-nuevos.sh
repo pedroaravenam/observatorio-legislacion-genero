@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Clasifica a mano los proyectos nuevos con el agente y publica el sitio. En la operación normal lo hace
-# tareas-de-noche.sh a las 03:00; este script sirve para correrlo a mano.
+# tareas-de-noche.sh a las 06:40; este script sirve para correrlo a mano.
 # Si falla, el VPS envía un correo con las últimas líneas del registro.
 set -euo pipefail
 # Bajo systemd el PATH es mínimo; claude y node pueden estar en ~/.local/bin.

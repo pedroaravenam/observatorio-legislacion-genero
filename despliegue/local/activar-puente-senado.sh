@@ -24,7 +24,7 @@ paso '5/6 Traer las consultas con Firefox y copiarlas al VPS (tarda unos 5 minut
 node despliegue/local/traer-senado.mjs
 ssh -o BatchMode=yes "$vps" 'ls -l /opt/observatorio/spool | tail -n +2'
 
-paso '6/6 Temporizador local de las 08:00'
+paso '6/6 Temporizador local de las 06:00'
 mkdir -p ~/.config/systemd/user
 cp despliegue/local/observatorio-senado.service despliegue/local/observatorio-senado.timer ~/.config/systemd/user/
 systemctl --user daemon-reload

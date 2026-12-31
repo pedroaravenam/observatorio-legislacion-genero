@@ -1,5 +1,13 @@
 # Historial
 
+## 2026-12-30 — Publicado el arreglo de la consulta diaria (cf8ee81) y todo pasa a partir de las 06:00
+
+Publicado con «Publicar en el VPS»: sitio sano e imagen de ingesta `cf8ee81`. Todavía no corre una consulta diaria con ella.
+
+Por decisión del desarrollador los horarios parten a las 06:00: respaldo y puente 06:00, consulta diaria 06:20, parlamentarios 06:30, noche 06:40, aviso de atraso 07:00 y carga completa 07:30 (al final porque, cuando funciona, retiene el cerrojo unas nueve horas). En esta máquina quedaron instalados. En el VPS faltan: `despliegue/local/programar-vps.sh --aplicar`. Se desactivó `observatorio-clasificar` (09:30), que repetía el trabajo de la noche.
+
+Al instalar, `daemon-reload` disparó la tarea de la noche como ejecución atrasada y se detuvo a los 11 segundos, sin llamadas al agente. Para adelantar un temporizador con `Persistent=true`, primero detenerlo, luego tocar su marca, recargar y arrancarlo.
+
 ## 2026-12-30 — La consulta diaria prueba fechas más recientes cuando el Senado rechaza la ventana normal
 
 Si las fechas de 14 a 21 días atrás vienen rechazadas, la ingesta sigue hasta la fecha de la última consulta diaria exitosa, y el puente trae esas fechas. Medido el 30: `fecha=X` entrega lo movido desde X. Respondió en 1 s desde el 29, en 5 s desde el 23 (12 proyectos) y en 27 s desde el 17 (158), junto al límite de 30 s en que aparece «No existe». Es probable que las consultas amplias venzan en el Senado, pero no está comprobado. Falta publicar la ingesta en el VPS.

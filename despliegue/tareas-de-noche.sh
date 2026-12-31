@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Tareas de la noche del Observatorio (03:00, hora de Chile), pensadas para gastar los créditos de los agentes cuando
-# nadie trabaja. En orden:
+# Tareas de la noche del Observatorio (06:40, hora de Chile, después de la consulta diaria), pensadas para gastar los
+# créditos de los agentes cuando nadie trabaja. En orden:
 #   1. Casos de control: cada versión del criterio se prueba una vez con Claude. Si no pasa, no corre.
 #   2. Proyectos nuevos: el agente clasifica lo que ingresó y reclasifica lo decidido con un criterio anterior.
 #   3. (Solo con REVISAR_V5=1) Pasada sobre la lista v5, con Con Claude. Sigue

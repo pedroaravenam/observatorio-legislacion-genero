@@ -7,7 +7,7 @@ Todo corre en un VPS Hetzner compartido (116.203.181.6, Ubuntu 26.04, 2 vCPU, 3,
 | Pieza | Servicio | Detalle |
 |---|---|---|
 | Base de ingesta | `db` (PostgreSQL 17) | Respuestas originales del Senado y tablas normalizadas; volumen `observatorio_postgres`; red interna sin salida ni puertos publicados |
-| Ingesta | `ingesta` (.NET, trabajo) | Consulta diaria por fecha (09:00) y carga completa reanudable (22:00), hora de Chile |
+| Ingesta | `ingesta` (.NET, trabajo) | Consulta diaria por fecha (06:20) y carga completa reanudable (07:30), hora de Chile |
 | Base pública | Archivo SQLite en el volumen `observatorio_publico` | Una fila por boletín, trámites en JSON, búsqueda FTS5 |
 | Exportador | `exportador` (trabajo) | Reescribe la base pública completa en una transacción después de cada ingesta |
 | Sitio | `sitio` (SvelteKit con Node) | Lee la base pública en solo lectura; red `observatorio-edge` |
@@ -67,7 +67,7 @@ Qué avisa, y cuándo:
 | Aviso | Cuándo se envía |
 |---|---|
 | Falló la consulta diaria o la carga completa | Cuando la unidad termina con error. Incluye las últimas 30 líneas del registro |
-| Datos atrasados o sitio caído | Una comprobación diaria (10:30, hora de Chile) consulta `/estado.json` del sitio público. Avisa si no responde o si la última consulta exitosa al Senado tiene más de 36 horas, lo que también cubre un temporizador que no corrió |
+| Datos atrasados o sitio caído | Una comprobación diaria (07:00, hora de Chile) consulta `/estado.json` del sitio público. Avisa si no responde o si la última consulta exitosa al Senado tiene más de 36 horas, lo que también cubre un temporizador que no corrió |
 
 Se envía como máximo un aviso por problema cada 20 horas. Si el propio VPS se cae, no hay quien avise: para eso haría falta un monitor externo, que hoy no existe.
 
@@ -90,7 +90,7 @@ El respaldo local también se niega a correr con menos de 1,5 GB libres en el di
 
 ## Parlamentarios y sexo de los autores
 
-El Senado entrega a cada autor como un nombre («Apellidos, Nombres»). El trabajo `trabajo.sh parlamentarios` (unidad `observatorio-parlamentarios`, 09:30 hora de Chile, después de la consulta diaria) hace cuatro cosas, en una sola ejecución de la imagen de ingesta:
+El Senado entrega a cada autor como un nombre («Apellidos, Nombres»). El trabajo `trabajo.sh parlamentarios` (unidad `observatorio-parlamentarios`, 06:30 hora de Chile, después de la consulta diaria) hace cuatro cosas, en una sola ejecución de la imagen de ingesta:
 
 1. Consulta `WSDiputado.retornarDiputados` de la Cámara y guarda la respuesta cruda. De ahí salen los diputados desde 1990 con su sexo (se lee el texto «Femenino»/«Masculino»; no se guardan RUT ni fecha de nacimiento).
 2. Carga `datos/referencia/parlamentarios-bcn.csv` (1.820 reseñas parlamentarias de la BCN, con sexo derivado del texto de la reseña) y `datos/referencia/alias-autores.csv` (correcciones a mano, cada una con su nota). Ambos archivos van dentro de la imagen.
@@ -111,13 +111,13 @@ La selección de género ya no es una lista fija dentro de la imagen del exporta
 | Criterio | `despliegue/clasificador/criterio.md`: el criterio de «Cómo funciona». Es la instrucción del agente y su versión (`agente-` más un resumen del texto) queda en cada decisión |
 | Evidencia que recibe | Título, iniciativa, materias del Senado y, del PDF del proyecto, el número de términos del léxico de género, su densidad y hasta 12 fragmentos. El léxico es el de `sitio/src/lib/temas.ts` |
 | Qué guarda | Decisión, grupo (`tema_central`, `componente` o `fuera`), confianza y un motivo de una o dos frases, que la ficha muestra |
-| Cuándo | Dentro de las tareas de la noche (`observatorio-noche`, 03:00 hora de Chile, ver más abajo). Si hubo decisiones, publica el sitio con `trabajo.sh publicar` |
+| Cuándo | Dentro de las tareas de la noche (`observatorio-noche`, 06:40 hora de Chile, ver más abajo). Si hubo decisiones, publica el sitio con `trabajo.sh publicar` |
 | Sin texto | Si el PDF aún no se puede leer, el proyecto espera hasta 14 días; después se decide solo con el título, con confianza máxima media |
 | Falla o silencio | Correo por falla del programa, y la comprobación diaria del VPS avisa si pasan 48 horas sin una clasificación buena (marca `clasificacion-ok`) |
 
 ### Tareas de la noche
 
-`despliegue/tareas-de-noche.sh` corre todos los días a las 03:00 (hora de Chile) con el temporizador de usuario `observatorio-noche`, para gastar los créditos de los agentes cuando nadie trabaja. Se instala copiando las unidades de `despliegue/local/` a `~/.config/systemd/user/` y activando `observatorio-noche.timer`. En orden:
+`despliegue/tareas-de-noche.sh` corre todos los días a las 06:40 (hora de Chile) con el temporizador de usuario `observatorio-noche`, para gastar los créditos de los agentes cuando nadie trabaja. Se instala copiando las unidades de `despliegue/local/` a `~/.config/systemd/user/` y activando `observatorio-noche.timer`. En orden:
 
 | Paso | Qué hace |
 |---|---|
@@ -174,9 +174,9 @@ Límites: esta máquina es hoy el único destino. Si se pierden el VPS y esta m�
 
 Cloudflare bloquea al VPS (incluso a Firefox sin interfaz; medido el 7-12), así que la ingesta diaria no lee del Senado sino de un puente:
 
-- `despliegue/local/traer-senado.mjs` (esta máquina, temporizador `observatorio-senado` a las 08:00) baja con Firefox sin interfaz las consultas por fecha que pide la ingesta (hoy-21 a hoy-14, y fechas más recientes si todas vienen rechazadas) y las copia con `rsync` a `/opt/observatorio/spool` del VPS.
+- `despliegue/local/traer-senado.mjs` (esta máquina, temporizador `observatorio-senado` a las 06:00) baja con Firefox sin interfaz las consultas por fecha que pide la ingesta (hoy-21 a hoy-14, y fechas más recientes si todas vienen rechazadas) y las copia con `rsync` a `/opt/observatorio/spool` del VPS.
 - `despliegue/puente-senado/servidor.mjs` (servicio `puente` de Compose, solo red interna) las sirve con la forma de `tramitacion.php`.
 - La ingesta lee del puente cuando `.env` del VPS tiene `URL_SENADO=http://puente:8080/wspublico/tramitacion.php`. Para volver al Senado directo, borrar esa línea.
 - Consultas rechazadas: el Senado responde «No existe el número de boletín» a los 30 s cuando el rango de fechas es amplio (probablemente vence un límite propio, no comprobado). Si rechaza de hoy-21 a hoy-14, la ingesta prueba fechas más recientes sin pasar de la última consulta diaria exitosa. En ese modo, un trámite registrado tarde con fecha anterior a la consultada no se ve hasta que vuelva la ventana normal o la carga completa.
 - Limitación: solo cubre la consulta diaria por fecha. La carga completa (`observatorio-completa`) sigue fallando mientras dure el bloqueo.
-- Si esta máquina está apagada a las 08:00 la ingesta del día falla y alerta; el temporizador es `Persistent`.
+- Si esta máquina está apagada a las 06:00 la ingesta del día falla y alerta; el temporizador es `Persistent`.
