@@ -346,7 +346,7 @@
 			<tbody>
 				<tr>
 					<td>Consulta diaria</td>
-					<td>Todos los días, a las 9:00</td>
+					<td>Todos los días, a las 6:20</td>
 					<td>
 						Pregunta al Senado por los proyectos con movimiento en las últimas tres semanas. La
 						ventana es amplia a propósito, porque algunos trámites se registran con días de atraso.
@@ -354,7 +354,7 @@
 				</tr>
 				<tr>
 					<td>Clasificación de proyectos nuevos</td>
-					<td>Todos los días, a las 9:30</td>
+					<td>Todos los días, a las 6:40</td>
 					<td>
 						El agente lee los proyectos que ingresaron desde la última consulta, decide si cumplen
 						el criterio y, si hay cambios, actualiza el sitio. Cuando el texto de un proyecto aún no
@@ -365,20 +365,11 @@
 				</tr>
 				<tr>
 					<td>Repaso con el criterio vigente</td>
-					<td>Todas las noches, a las 3:00</td>
+					<td>Todos los días, a las 6:40</td>
 					<td>
 						El agente vuelve a revisar una tanda de proyectos decididos con una versión anterior del
 						criterio y una muestra al azar de la lista original, y actualiza el sitio si alguna
 						decisión cambia.
-					</td>
-				</tr>
-				<tr>
-					<td>Revisión completa</td>
-					<td>Cada tres semanas, de noche</td>
-					<td>
-						Vuelve a consultar uno por uno los más de 18.000 boletines desde 1990, para recoger los
-						cambios que la consulta diaria no alcanza a ver y para completar lo que no se haya
-						descargado bien en una corrida anterior.
 					</td>
 				</tr>
 			</tbody>

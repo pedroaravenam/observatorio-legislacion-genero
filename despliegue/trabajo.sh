@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Trabajos programados del Observatorio en el VPS. Uso: trabajo.sh fecha|completa|parlamentarios|publicar
 #   fecha     consulta diaria del Senado por fecha y luego publica
-#   completa  carga completa reanudable del Senado y luego publica
+#   completa  carga completa reanudable del Senado y luego publica (solo a mano desde el 30-12-2026)
 #   parlamentarios  carga diputados y reseñas de la BCN, enlaza a los autores con su sexo y luego publica
 #   publicar  solo reescribe la base pública SQLite desde la base de ingesta
 set -euo pipefail

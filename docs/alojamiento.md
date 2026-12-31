@@ -7,7 +7,7 @@ Todo corre en un VPS Hetzner compartido (116.203.181.6, Ubuntu 26.04, 2 vCPU, 3,
 | Pieza | Servicio | Detalle |
 |---|---|---|
 | Base de ingesta | `db` (PostgreSQL 17) | Respuestas originales del Senado y tablas normalizadas; volumen `observatorio_postgres`; red interna sin salida ni puertos publicados |
-| Ingesta | `ingesta` (.NET, trabajo) | Consulta diaria por fecha (06:20) y carga completa reanudable (07:30), hora de Chile |
+| Ingesta | `ingesta` (.NET, trabajo) | Consulta diaria por fecha (06:20, hora de Chile). La carga completa no se programa desde el 30-12-2026, solo a mano (`trabajo.sh completa`) |
 | Base pública | Archivo SQLite en el volumen `observatorio_publico` | Una fila por boletín, trámites en JSON, búsqueda FTS5 |
 | Exportador | `exportador` (trabajo) | Reescribe la base pública completa en una transacción después de cada ingesta |
 | Sitio | `sitio` (SvelteKit con Node) | Lee la base pública en solo lectura; red `observatorio-edge` |
@@ -178,5 +178,5 @@ Cloudflare bloquea al VPS (incluso a Firefox sin interfaz; medido el 7-12), así
 - `despliegue/puente-senado/servidor.mjs` (servicio `puente` de Compose, solo red interna) las sirve con la forma de `tramitacion.php`.
 - La ingesta lee del puente cuando `.env` del VPS tiene `URL_SENADO=http://puente:8080/wspublico/tramitacion.php`. Para volver al Senado directo, borrar esa línea.
 - Consultas rechazadas: el Senado responde «No existe el número de boletín» a los 30 s cuando el rango de fechas es amplio (probablemente vence un límite propio, no comprobado). Si rechaza de hoy-21 a hoy-14, la ingesta prueba fechas más recientes sin pasar de la última consulta diaria exitosa. En ese modo, un trámite registrado tarde con fecha anterior a la consultada no se ve hasta que vuelva la ventana normal o la carga completa.
-- Limitación: solo cubre la consulta diaria por fecha. La carga completa (`observatorio-completa`) sigue fallando mientras dure el bloqueo.
+- Limitación: solo cubre la consulta diaria por fecha. La carga completa (`observatorio-completa`) no pasa por el puente y desde el 30-12-2026 no se programa.
 - Si esta máquina está apagada a las 06:00 la ingesta del día falla y alerta; el temporizador es `Persistent`.

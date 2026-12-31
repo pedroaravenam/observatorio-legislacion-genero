@@ -213,6 +213,8 @@ La revisión de los 68 boletines confirmó que se trata de una regla y no de un 
 
 #### 7.3. Consulta diaria y carga completa del Senado
 
+Desde el 30 de diciembre de 2026 la carga completa dejó de programarse y solo se corre a mano. La pasada del 14 de noviembre tardó 9 horas y encontró diferencias en 8 boletines, de los que 1 pertenecía a la selección, por lo que la ganancia se consideró marginal frente a las miles de consultas que exige, que además el bloqueo del Senado impide hacer desde el servidor. Lo que sigue describe el diseño original.
+
 Dado que la consulta por fecha no basta como única vía de actualización, el 28 de octubre se decidió combinar dos procesos distintos. Conviene no confundirlos, porque cada uno se describe con un número de días diferente, que la tabla siguiente separa.
 
 | | Consulta diaria por fecha | Carga completa de respaldo |

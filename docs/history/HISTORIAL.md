@@ -1,5 +1,11 @@
 # Historial
 
+## 2026-12-30 — La carga completa del Senado deja de programarse
+
+Por decisión del desarrollador, porque la ganancia es muy marginal. La pasada del 14-11 tardó 9 horas y encontró diferencias en 8 boletines, 1 de la selección (14043-07), y en las dos semanas anteriores el Senado había estado caído varios días. Es una sola medición. Tampoco descubre proyectos nuevos, porque recorre los ya conocidos. Se descartó también un repaso diario de los proyectos en tramitación.
+
+Se quitó `observatorio-completa.timer` del repositorio (el servicio queda para correrla a mano) y `programar-vps.sh --aplicar` la apaga en el VPS. «Cómo funciona» ya no anuncia la revisión completa y muestra las horas nuevas. Consecuencia: un cambio en un proyecto antiguo que la consulta diaria no traiga no se verá, y esas fichas conservan la fecha de su última verificación.
+
 ## 2026-12-30 — Publicado el arreglo de la consulta diaria (cf8ee81) y todo pasa a partir de las 06:00
 
 Publicado con «Publicar en el VPS»: sitio sano e imagen de ingesta `cf8ee81`. Todavía no corre una consulta diaria con ella.
